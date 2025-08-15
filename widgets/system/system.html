@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor</title>
+    <link rel="stylesheet" href="system.css">
+</head>
+<body>
+    <div id="system-container">
+        <div class="header">
+            <h3>System Monitor</h3>
+        </div>
+        
+        <div class="metric-row">
+            <div class="metric-label">CPU</div>
+            <div class="metric-bar">
+                <div id="cpu-fill" class="metric-fill"></div>
+            </div>
+            <div id="cpu-value" class="metric-value">0%</div>
+        </div>
+        
+        <div class="metric-row">
+            <div class="metric-label">RAM</div>
+            <div class="metric-bar">
+                <div id="ram-fill" class="metric-fill"></div>
+            </div>
+            <div id="ram-value" class="metric-value">0%</div>
+        </div>
+        
+        <div class="metric-row">
+            <div class="metric-label">Disk</div>
+            <div class="metric-bar">
+                <div id="disk-fill" class="metric-fill"></div>
+            </div>
+            <div id="disk-value" class="metric-value">0%</div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-item">
+                <span class="info-label">Processes:</span>
+                <span id="process-count" class="info-value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Uptime:</span>
+                <span id="uptime" class="info-value">0h 0m</span>
+            </div>
+        </div>
+        
+        <div class="network-row">
+            <div class="network-item">
+                <span class="network-label">↑</span>
+                <span id="network-up" class="network-value">0 KB/s</span>
+            </div>
+            <div class="network-item">
+                <span class="network-label">↓</span>
+                <span id="network-down" class="network-value">0 KB/s</span>
+            </div>
+        </div>
+    </div>
+    <script src="system.js"></script>
+</body>
+</html>

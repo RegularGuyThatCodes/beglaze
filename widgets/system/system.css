@@ -1,0 +1,160 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.85);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+    user-select: none;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+#system-container {
+    padding: 12px;
+    height: calc(100vh - 24px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.metric-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.metric-label {
+    font-size: 11px;
+    font-weight: 500;
+    min-width: 35px;
+    opacity: 0.8;
+}
+
+.metric-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.metric-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    background: linear-gradient(90deg, #00ff00, #ffff00, #ff0000);
+}
+
+.metric-value {
+    font-size: 10px;
+    font-weight: 500;
+    min-width: 35px;
+    text-align: right;
+    opacity: 0.9;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    padding: 6px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-label {
+    font-size: 9px;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.network-row {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 8px;
+}
+
+.network-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.network-label {
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+.network-value {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+#cpu-fill {
+    background: linear-gradient(90deg, #00ff88, #ffaa00, #ff4444);
+}
+
+#ram-fill {
+    background: linear-gradient(90deg, #0088ff, #aa88ff, #ff8844);
+}
+
+#disk-fill {
+    background: linear-gradient(90deg, #88ff00, #ffff44, #ff8888);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+.metric-fill {
+    animation: pulse 2s infinite;
+}
+
+#system-container:hover {
+    transform: scale(1.01);
+    transition: transform 0.2s ease;
+}
+
+@media (max-height: 150px) {
+    .header h3 {
+        font-size: 12px;
+    }
+    .metric-row {
+        margin-bottom: 6px;
+    }
+    .info-row {
+        margin: 6px 0;
+    }
+}

@@ -1,0 +1,13 @@
+psutil==5.9.6
+requests==2.31.0
+flask==3.0.0
+websockets==12.0
+asyncio==3.4.3
+pathlib==1.0.1
+dataclasses==0.8
+threading==1.0
+json==2.0.9
+time==1.0
+subprocess==3.5.4
+typing==3.7.4
+pywin32==306

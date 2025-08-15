@@ -1,0 +1,130 @@
+<Window x:Class="BeglazeUI.WidgetCreatorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create Widget" Height="600" Width="500"
+        Background="#FF1E1E1E"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Text="Create New Widget" 
+                   Foreground="White" FontSize="18" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+        
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <TextBlock Text="Widget Name:" Foreground="White" Margin="0,5"/>
+                <TextBox Name="WidgetNameTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                
+                <TextBlock Text="Widget Type:" Foreground="White" Margin="0,15,0,5"/>
+                <ComboBox Name="WidgetTypeComboBox" Style="{StaticResource ModernTextBoxStyle}">
+                    <ComboBoxItem Content="Html"/>
+                    <ComboBoxItem Content="Native"/>
+                    <ComboBoxItem Content="OpenGL"/>
+                    <ComboBoxItem Content="Electron"/>
+                </ComboBox>
+                
+                <TextBlock Text="Position:" Foreground="White" Margin="0,15,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                        <TextBlock Text="X:" Foreground="White"/>
+                        <TextBox Name="PositionXTextBox" Style="{StaticResource ModernTextBoxStyle}" Text="50"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                        <TextBlock Text="Y:" Foreground="White"/>
+                        <TextBox Name="PositionYTextBox" Style="{StaticResource ModernTextBoxStyle}" Text="50"/>
+                    </StackPanel>
+                </Grid>
+                
+                <TextBlock Text="Size:" Foreground="White" Margin="0,15,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                        <TextBlock Text="Width:" Foreground="White"/>
+                        <TextBox Name="WidthTextBox" Style="{StaticResource ModernTextBoxStyle}" Text="200"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                        <TextBlock Text="Height:" Foreground="White"/>
+                        <TextBox Name="HeightTextBox" Style="{StaticResource ModernTextBoxStyle}" Text="100"/>
+                    </StackPanel>
+                </Grid>
+                
+                <TextBlock Text="Anchor Point:" Foreground="White" Margin="0,15,0,5"/>
+                <ComboBox Name="AnchorComboBox" Style="{StaticResource ModernTextBoxStyle}">
+                    <ComboBoxItem Content="TopLeft"/>
+                    <ComboBoxItem Content="TopRight"/>
+                    <ComboBoxItem Content="BottomLeft"/>
+                    <ComboBoxItem Content="BottomRight"/>
+                    <ComboBoxItem Content="Center"/>
+                </ComboBox>
+                
+                <TextBlock Text="Configuration:" Foreground="White" Margin="0,15,0,5"/>
+                
+                <CheckBox Name="TransparentCheckBox" Content="Transparent Background" 
+                          Foreground="White" Margin="5" IsChecked="True"/>
+                <CheckBox Name="AlwaysOnTopCheckBox" Content="Always on Top" 
+                          Foreground="White" Margin="5" IsChecked="True"/>
+                <CheckBox Name="ClickThroughCheckBox" Content="Click Through" 
+                          Foreground="White" Margin="5"/>
+                <CheckBox Name="ResizableCheckBox" Content="Resizable" 
+                          Foreground="White" Margin="5"/>
+                
+                <TextBlock Text="Update Interval (ms):" Foreground="White" Margin="0,15,0,5"/>
+                <TextBox Name="UpdateIntervalTextBox" Style="{StaticResource ModernTextBoxStyle}" Text="1000"/>
+                
+                <TextBlock Text="HTML File (optional):" Foreground="White" Margin="0,15,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Name="HtmlFileTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    <Button Grid.Column="1" Content="Browse" Style="{StaticResource ModernButtonStyle}" 
+                            Click="BrowseHtml_Click" Margin="5,5,0,5"/>
+                </Grid>
+                
+                <TextBlock Text="CSS File (optional):" Foreground="White" Margin="0,10,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Name="CssFileTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    <Button Grid.Column="1" Content="Browse" Style="{StaticResource ModernButtonStyle}" 
+                            Click="BrowseCss_Click" Margin="5,5,0,5"/>
+                </Grid>
+                
+                <TextBlock Text="JavaScript File (optional):" Foreground="White" Margin="0,10,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Name="JsFileTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    <Button Grid.Column="1" Content="Browse" Style="{StaticResource ModernButtonStyle}" 
+                            Click="BrowseJs_Click" Margin="5,5,0,5"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Create Widget" Style="{StaticResource ModernButtonStyle}" 
+                    Click="CreateWidget_Click" IsDefault="True"/>
+            <Button Content="Cancel" Style="{StaticResource ModernButtonStyle}" 
+                    Click="Cancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
